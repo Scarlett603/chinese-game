@@ -65,7 +65,7 @@ function place(k){if(!selected||done||filled[k])return;let {c,w}=queue[i];if(sel
 function speak(single=false){if(record && record.questions[i] && !done)record.questions[i][single?"singleAudio":"wordAudio"]++;if(!('speechSynthesis'in window)){ $('feedback').textContent='此裝置不支援朗讀，請老師協助。';return}let v=speechSynthesis.getVoices().find(v=>/zh[-_]HK|yue/i.test(v.lang));if(!v){$('feedback').textContent='未找到粵語語音，請老師協助朗讀。';return}let u=new SpeechSynthesisUtterance(single?queue[i].c:queue[i].w);u.voice=v;u.lang=v.lang;u.rate=.75;speechSynthesis.cancel();speechSynthesis.speak(u)}if('speechSynthesis'in window)speechSynthesis.getVoices();function advance(){if(!done)return;if(++i<queue.length)render();else{$('game').hidden=true;$('end').hidden=false;$('result').textContent=`獲得 ${earned} 顆星星！${mistakes.size?' 有 '+mistakes.size+' 題需要重試。':' 全部獨立完成！'}`;$('retry').hidden=!mistakes.size;finishRecord()}}function retry(){roundType="錯字重溫";queue=mix(queue.filter((_,j)=>mistakes.has(j)));begin()}function home(){if(record&&!record.finishedAt&&!confirm("尚未完成練習，確定返回首頁？"))return;record=null;$("student").value="";$('game').hidden=true;$('end').hidden=true;$('setup').hidden=false}
 
 // Replace with your deployed Apps Script web app URL ending in /exec.
-const RESULTS_URL = "";
+const RESULTS_URL = 'https://script.google.com/macros/s/AKfycbyv_JkLrDfCrP4_Az6L0CXuVIzFHxBHe5YERY9Z58U6t8NLfXXqMaTGn1ysbWWgQdePRQ/exec';
 const GRADE = "P4";
 const WORD_VERSION = "P4-01";
 let studentName='',roundType='',record=null,questionStart=0,roundStart=0,pending=null;
